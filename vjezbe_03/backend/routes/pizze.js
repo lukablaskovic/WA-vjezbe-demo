@@ -1,24 +1,48 @@
 import express from "express";
 import fs from "fs/promises";
 
-//import pizze from "../data/pizze.js";
-
-// zadatak je zamijeniti in-memory pristup dohvacanja pizza
-// sa pristupom preko citanja datoteke pizze.json (fs/promises)
-
 const router = express.Router();
 
-// ovo se poziva kada refresham frontend
+//pizze.js
 router.get("/", async (req, res) => {
+  // query parametar
+  let query_naziv = req.query.naziv;
+
+  console.log(`Query param poslan: ${query_naziv}, tip: ${typeof query_naziv}`);
+
   try {
     let pizze = await fs.readFile("./data/pizze.json", "utf-8");
-    let pizze_js = JSON.parse(pizze); // pretvaram JSON u JS
+    pizze = JSON.parse(pizze); // pretvaram JSON u JS
 
-    console.log("Dohvaćene pizze:", pizze_js);
+    // funkcija .map(); vraća novo polje, ali samo određene ključeve/vrijednosti koje nas zanimaju
+    // mapiram klasično polje u polje stringova (naziva pizza)
 
-    // JSON.parse pretvara JSON u JS
-    // JSON.stringify pretvara JS u JSON
-    return res.status(200).json(pizze_js); // vratimo klijentu
+    let nazivi_pizza = pizze.map((pizza) => pizza.naziv);
+    console.log("Nazivi pizza: ", nazivi_pizza);
+
+    if (pizze && pizze.length > 0) {
+      console.log("Podaci o pizzama uspješno pročitani");
+    }
+
+    if (query_naziv) {
+      // .find() vraća prvi element koji zadovoljava uvjet
+
+      if (!nazivi_pizza.includes(query_naziv)) {
+        return res
+          .status(400)
+          .json({ message: "Pizza s tim nazivom ne postoji!" });
+      }
+
+      let pronadena_pizza = pizze.find(
+        (pizza) =>
+          pizza.naziv.toLocaleLowerCase() === query_naziv.toLocaleLowerCase(),
+      );
+
+      console.log(typeof pronadena_pizza); // object
+      return res.status(200).json(pronadena_pizza);
+    }
+
+    return res.status(200).json(pizze);
   } catch (greskica) {
     if (greskica) {
       console.error("Greška prilikom čitanja datoteke pizze.json: ", greskica);
