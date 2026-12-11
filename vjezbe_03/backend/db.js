@@ -4,10 +4,10 @@ import { config } from "dotenv";
 
 config();
 
-const mongoURI = process.env.MONGO_DB_URL;
+const mongoURI = process.env.MONGO_DB_URI;
 const dbName = process.env.MONGO_DB_NAME;
 
-async function connectToDatabase() {
+async function connectToDatabase() { //vraća Promise
   try {
     const client = new MongoClient(mongoURI); // stvaramo novi klijent
     await client.connect(); // spajamo se na klijent
@@ -19,3 +19,5 @@ async function connectToDatabase() {
     throw error;
   }
 }
+
+export { connectToDatabase };
