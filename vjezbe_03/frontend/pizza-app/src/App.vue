@@ -5,7 +5,8 @@ import Footer from './components/Footer.vue'
 
 import { computed, ref, onMounted } from 'vue'
 
-import { getPizze, getPizzaByNaziv } from './api/pizze.js'
+import api from './api/axios.js'
+import { getPizze } from './api/pizze.js'
 
 const pizze = ref([]) // vue.js varijabla
 
@@ -18,6 +19,9 @@ onMounted(async () => {
 })
 
 const odabir = ref({})
+const saljeSe = ref(false)
+const potvrda = ref('')
+const greska = ref('')
 
 const velicine = ['mala', 'srednja', 'jumbo']
 
@@ -32,27 +36,6 @@ function dohvatiKolicinu(pizzaId, velicina) {
   return odabir.value[pizzaId]?.[velicina] ?? 0
 }
 
-function brojOdabranih(pizzaId) {
-  return velicine.reduce((sum, velicina) => sum + dohvatiKolicinu(pizzaId, velicina), 0)
-}
-
-const brojPizza = computed(() =>
-  pizze.value.reduce((sum, pizza) => sum + brojOdabranih(pizza.id), 0),
-)
-
-const ukupno = computed(() =>
-  pizze.value.reduce(
-    (sum, pizza) =>
-      sum +
-      velicine.reduce(
-        (subtotal, velicina) =>
-          subtotal + (pizza.cijene?.[velicina] ?? 0) * dohvatiKolicinu(pizza.id, velicina),
-        0,
-      ),
-    0,
-  ),
-)
-
 function promijeniKolicinu(pizzaId, velicina, promjena) {
   if (!odabir.value[pizzaId]) {
     odabir.value[pizzaId] = {
@@ -65,10 +48,13 @@ function promijeniKolicinu(pizzaId, velicina, promjena) {
   const trenutna = odabir.value[pizzaId][velicina]
 
   odabir.value[pizzaId][velicina] = Math.max(0, Math.min(99, trenutna + promjena))
+  potvrda.value = ''
+  greska.value = ''
 }
 
 function ponistiOdabir() {
   odabir.value = {}
+  greska.value = ''
 }
 
 const kosarica = computed(() => {
@@ -91,6 +77,35 @@ const kosarica = computed(() => {
 
   return stavke
 })
+
+const ukupno = computed(
+  () =>
+    kosarica.value.reduce(
+      (centi, stavka) => centi + Math.round(stavka.cijena * 100) * stavka.kolicina,
+      0,
+    ) / 100,
+)
+
+async function posaljiNarudzbu() {
+  if (saljeSe.value || kosarica.value.length === 0) return
+
+  saljeSe.value = true
+  greska.value = ''
+
+  try {
+    const { data } = await api.post('/narudzbe', {
+      id: Date.now(),
+      iznos: ukupno.value,
+      naruceni_artikli: kosarica.value,
+    })
+    ponistiOdabir()
+    potvrda.value = data.message
+  } catch {
+    greska.value = 'Narudžbu nije moguće poslati. Pokušaj ponovno.'
+  } finally {
+    saljeSe.value = false
+  }
+}
 </script>
 
 <template>
@@ -98,7 +113,7 @@ const kosarica = computed(() => {
 
   <main
     lang="hr"
-    class="min-h-dvh bg-stone-50 px-4 py-10 font-sans text-stone-900 sm:px-8 sm:py-16"
+    class="min-h-dvh bg-stone-50 px-4 pt-10 font-sans text-stone-900 sm:px-8 sm:pt-16"
   >
     <div class="mx-auto max-w-5xl">
       <header class="mb-8">
@@ -109,27 +124,37 @@ const kosarica = computed(() => {
         </p>
       </header>
 
-      <section
+      <fieldset
         aria-label="Ponuda pizza"
+        :disabled="saljeSe"
         class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
       >
         <PizzaCard
           v-for="pizza in pizze"
           :key="pizza.id"
           :pizza="pizza"
-          :velicine="velicine"
+          :velicine="velicine.filter((velicina) => Number.isFinite(pizza.cijene?.[velicina]))"
           :kolicine="odabir[pizza.id]"
           :format-cijena="formatCijena"
           @promijeni-kolicinu="promijeniKolicinu"
         />
-      </section>
+      </fieldset>
 
       <!-- Empty state -->
       <p v-if="pizze.length === 0" class="py-12 text-center text-stone-500">
         Trenutačno nema dostupnih pizza.
       </p>
 
-      <Footer :kosarica="kosarica" :format-cijena="formatCijena" @ponisti-odabir="ponistiOdabir" />
+      <Footer
+        :kosarica="kosarica"
+        :ukupno="ukupno"
+        :format-cijena="formatCijena"
+        :salje-se="saljeSe"
+        :potvrda="potvrda"
+        :greska="greska"
+        @ponisti-odabir="ponistiOdabir"
+        @posalji-narudzbu="posaljiNarudzbu"
+      />
     </div>
   </main>
 </template>
