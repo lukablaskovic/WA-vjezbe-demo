@@ -1,5 +1,6 @@
 import express from "express";
 import pizzeRouter from "./routes/pizze.js";
+import narudzbeRouter from "./routes/narudzbe.js";
 
 import fs from "fs/promises";
 import cors from "cors";
@@ -11,6 +12,7 @@ app.use(cors()); //middleware
 app.use(express.json()); //middleware
 
 app.use("/pizze", pizzeRouter);
+app.use("/narudzbe", narudzbeRouter);
 
 // naglašavam da je callback asinkroni
 app.get("/harrypotter", async (req, res) => {

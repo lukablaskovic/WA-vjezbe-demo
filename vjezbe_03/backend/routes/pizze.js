@@ -7,8 +7,17 @@ const router = express.Router();
 router.get("/", async (req, res) => {
   // query parametar
   let query_naziv = req.query.naziv;
+  let query_sort = req.query.sort;
+  let query_sort_vrijednosti = ["asc", "desc"];
 
   console.log(`Query param poslan: ${query_naziv}, tip: ${typeof query_naziv}`);
+  console.log(`Query param poslan: ${query_sort}, tip: ${typeof query_sort}`);
+
+  if (query_sort && !query_sort_vrijednosti.includes(query_sort)) {
+    return res.status(400).json({
+      message: `Sort parametar može biti samo ${query_sort_vrijednosti.join(", ")}`,
+    });
+  }
 
   try {
     let pizze = await fs.readFile("./data/pizze.json", "utf-8");
@@ -18,6 +27,7 @@ router.get("/", async (req, res) => {
     // mapiram klasično polje u polje stringova (naziva pizza)
 
     let nazivi_pizza = pizze.map((pizza) => pizza.naziv);
+
     console.log("Nazivi pizza: ", nazivi_pizza);
 
     if (pizze && pizze.length > 0) {
@@ -40,6 +50,16 @@ router.get("/", async (req, res) => {
 
       console.log(typeof pronadena_pizza); // object
       return res.status(200).json(pronadena_pizza);
+    }
+
+    // query_sort je string, "asc" ili "desc"
+    if (Boolean(query_sort)) {
+      if (query_sort === "asc") {
+        pizze.sort((a, b) => a.naziv.localeCompare(b.naziv));
+      }
+      if (query_sort === "desc") {
+        pizze.sort((a, b) => b.naziv.localeCompare(a.naziv));
+      }
     }
 
     return res.status(200).json(pizze);

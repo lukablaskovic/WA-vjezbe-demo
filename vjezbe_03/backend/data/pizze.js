@@ -85,6 +85,8 @@ let pizze = [
     naziv: "Sette Formaggi",
     opis: "Pizza sa sedam vrsta sira",
     sastojci: ["rajčica", "sedam sireva"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/69148293540b72ec547cfb21",
     cijene: { mala: 9.2, srednja: 12.7, jumbo: 21.7 },
   },
   {
@@ -92,6 +94,8 @@ let pizze = [
     naziv: "Quattro Stagioni-Mix",
     opis: "Pizza s gljivama, šunkom, tunjevinom i artičokama",
     sastojci: ["rajčica", "sir", "gljive", "šunka", "tunjevina", "artičoki"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691482b08f42c080e9ef8c25",
     cijene: { mala: 9.2, srednja: 12.7, jumbo: 21.7 },
   },
   {
@@ -99,6 +103,8 @@ let pizze = [
     naziv: "Al Tonno",
     opis: "Pizza s tunjevinom i sirom",
     sastojci: ["rajčica", "sir", "tunjevina"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691482cad63f42c8e14642cc",
     cijene: { mala: 8.7, srednja: 11.7, jumbo: 21.9 },
   },
   {
@@ -106,6 +112,8 @@ let pizze = [
     naziv: "Frutti di Mare",
     opis: "Morska pizza s plodovima mora i slanim inćunima",
     sastojci: ["rajčica", "sir", "plodovi mora", "slani inćuni"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691482e4d63f42c8e14642cd",
     cijene: { mala: 9.9, srednja: 13.7, jumbo: 23.8 },
   },
   {
@@ -121,6 +129,8 @@ let pizze = [
       "panceta",
       "vrhnje",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691482f8677b2ab06a1d0a46",
     cijene: { mala: 9.4, srednja: 12.7, jumbo: 22.2 },
   },
   {
@@ -128,6 +138,8 @@ let pizze = [
     naziv: "Mozzarella i Rukola",
     opis: "Pizza s mozzarellom, rukolom i cherry rajčicama",
     sastojci: ["rajčica", "sir", "mozzarella", "rukola", "cherry rajčica"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/69148315bc955246290cb889",
     cijene: { mala: 9.9, srednja: 13.7, jumbo: 23.8 },
   },
   {
@@ -135,6 +147,8 @@ let pizze = [
     naziv: "Istriana",
     opis: "Istarska pizza s ombolom, kobasicama i maslinama",
     sastojci: ["rajčica", "sir", "ombolo", "kobasice", "masline"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/69148331677b2ab06a1d0a49",
     cijene: { mala: 10.4, srednja: 13.7, jumbo: 23.7 },
   },
   {
@@ -142,6 +156,8 @@ let pizze = [
     naziv: "Pršut",
     opis: "Pizza s pršutom, mozzarellom i skutom",
     sastojci: ["rajčica", "mozzarella", "skuta", "pršut"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/69148350bc955246290cb88b",
     cijene: { mala: 10.4, srednja: 13.7, jumbo: 23.7 },
   },
   {
@@ -149,6 +165,8 @@ let pizze = [
     naziv: "Contadina",
     opis: "Rustikalna pizza s pancetom, lukom i češnjakom",
     sastojci: ["rajčica", "sir", "gljive", "panceta", "luk", "češnjak"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/6914813e540b72ec547cfb19",
     cijene: { mala: 9.4, srednja: 12.7, jumbo: 22.2 },
   },
   {
@@ -156,6 +174,8 @@ let pizze = [
     naziv: "Pepperone",
     opis: "Ljuta pizza s kulenom i feferonima",
     sastojci: ["rajčica", "sir", "feferoni ljuti", "kulen"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/6914836c677b2ab06a1d0a4a",
     cijene: { mala: 9.5, srednja: 12.8, jumbo: 22.2 },
   },
   {
@@ -170,6 +190,8 @@ let pizze = [
       "feferoni ljuti",
       "paprika",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/69148393677b2ab06a1d0a4b",
     cijene: { mala: 9.9, srednja: 13.2, jumbo: 22.9 },
   },
   {
@@ -185,6 +207,8 @@ let pizze = [
       "luk",
       "cherry rajčica",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691483b0540b72ec547cfb28",
     cijene: { mala: 9.9, srednja: 13.2, jumbo: 22.9 },
   },
   {
@@ -199,6 +223,8 @@ let pizze = [
       "krastavci",
       "jogurt dressing",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691483cc540b72ec547cfb29",
     cijene: { mala: 9.9, srednja: 13.2, jumbo: 22.9 },
   },
   {
@@ -206,6 +232,8 @@ let pizze = [
     naziv: "Caprese",
     opis: "Pizza s mozzarellom, cherry rajčicama i bosiljkom",
     sastojci: ["rajčica", "mozzarella", "cherry rajčica", "bosiljak"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691483f8d63f42c8e14642d1",
     cijene: { mala: 9.9, srednja: 13.2, jumbo: 22.9 },
   },
   {
@@ -213,6 +241,8 @@ let pizze = [
     naziv: "Hawai",
     opis: "Pizza sa šunkom i ananasom",
     sastojci: ["rajčica", "sir", "šunka", "ananas"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/6914840f8f42c080e9ef8c27",
     cijene: { mala: 9.9, srednja: 13.2, jumbo: 22.9 },
   },
   {
@@ -228,6 +258,8 @@ let pizze = [
       "kukuruz",
       "kobasice",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691484288f42c080e9ef8c29",
     cijene: { mala: 11.5, srednja: 11.5, jumbo: 24.7 },
   },
   {
@@ -235,6 +267,8 @@ let pizze = [
     naziv: "Bufalina",
     opis: "Pizza s mozzarellom di bufala i svježim bosiljkom",
     sastojci: ["rajčica", "mozzarella di bufala", "bosiljak"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/6914843c677b2ab06a1d0a4e",
     cijene: { mala: 9.9, srednja: 13.2, jumbo: 23.7 },
   },
   {
@@ -251,6 +285,8 @@ let pizze = [
       "grah",
       "chili",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/6914844c677b2ab06a1d0a50",
     cijene: { mala: 9.9, srednja: 13.2, jumbo: 23.7 },
   },
   {
@@ -264,6 +300,8 @@ let pizze = [
       "poriluk",
       "grana padano",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/69148467bc955246290cb891",
     cijene: { mala: 10.9, srednja: 14.2, jumbo: 23.7 },
   },
   {
@@ -278,6 +316,8 @@ let pizze = [
       "losos",
       "kapari",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/69148481bc955246290cb892",
     cijene: { mala: 11.5, srednja: 14.7, jumbo: 25.7 },
   },
   {
@@ -291,6 +331,8 @@ let pizze = [
       "zelena salata",
       "cherry rajčica",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/69148492bc955246290cb893",
     cijene: { srednja: 15.9 },
   },
   {
@@ -298,6 +340,8 @@ let pizze = [
     naziv: "Chicken Burger Pizza",
     opis: "Pizza s piletinom, sirom, zelenom salatom i cherry rajčicama",
     sastojci: ["rajčica", "sir", "piletina", "cherry rajčica", "zelena salata"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691484a4bc955246290cb894",
     cijene: { srednja: 15.9 },
   },
   {
@@ -313,6 +357,8 @@ let pizze = [
       "masline",
       "bosiljak",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691484b7540b72ec547cfb2e",
     cijene: { mala: 11.5, srednja: 14.7, jumbo: 24.7 },
   },
   {
@@ -327,6 +373,8 @@ let pizze = [
       "pršut",
       "masline",
     ],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691484c78f42c080e9ef8c2d",
     cijene: { mala: 12.2, srednja: 15.7 },
   },
   {
@@ -334,6 +382,8 @@ let pizze = [
     naziv: "Nutella",
     opis: "Slatka pizza s Nutellom i lješnjacima",
     sastojci: ["nutella", "lješnjaci"],
+    image_url:
+      "https://imageproxy.wolt.com/assets/691484d78f42c080e9ef8c2e",
     cijene: { mala: 8.4, srednja: 10.9 },
   },
 ];
